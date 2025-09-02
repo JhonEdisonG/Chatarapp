@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChatarApp - Gestión de Inventario</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <div class="logo">ChatarApp</div>
+      <nav>
+        <ul>
+          <li><a href="#" onclick="showTab('ingresar')">Ingresar Material</a></li>
+          <li><a href="#" onclick="showTab('salida')">Registrar Salida</a></li>
+          <li><a href="#" onclick="showTab('inventario')">Ver Inventario</a></li>
+          <li><a href="#" onclick="showTab('historial')">Historial</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Ingresar material -->
+    <section id="ingresar" class="tab-content active">
+      <h2>Ingresar Nuevo Material</h2>
+      <div id="alert-ingresar"></div>
+      <form id="form-ingresar">
+        <div class="form-group">
+          <label for="tipo">Tipo de Material</label>
+          <select id="tipo" required></select>
+        </div>
+        <div class="form-group">
+          <label for="peso">Peso (kg)</label>
+          <input type="number" id="peso" step="0.01" min="0.01" required />
+        </div>
+        <div class="form-group">
+          <label for="precio">Precio por kg ($)</label>
+          <input type="number" id="precio" step="0.01" min="0" required />
+        </div>
+        <button type="submit">Guardar Material</button>
+      </form>
+    </section>
+
+    <!-- Registrar salida -->
+    <section id="salida" class="tab-content">
+      <h2>Registrar Salida de Material</h2>
+      <div id="alert-salida"></div>
+      <form id="form-salida">
+        <div class="form-group">
+          <label for="material-salida">Seleccionar Material</label>
+          <select id="material-salida" required>
+            <option value="">Seleccione un material</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cantidad-salida">Cantidad a retirar (kg)</label>
+          <input type="number" id="cantidad-salida" step="0.01" min="0.01" required />
+        </div>
+        <div class="form-group">
+          <label for="motivo">Motivo</label>
+          <select id="motivo" required>
+            <option value="venta">Venta</option>
+            <option value="interno">Uso interno</option>
+          </select>
+        </div>
+        <button type="submit">Registrar Salida</button>
+      </form>
+    </section>
+
+    <!-- Inventario -->
+    <section id="inventario" class="tab-content">
+      <h2>Inventario Actual</h2>
+      <div id="alert-inventario"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Peso (kg)</th>
+            <th>Precio por kg</th>
+            <th>Valor Total</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpo-tabla"></tbody>
+      </table>
+    </section>
+
+    <!-- Historial de movimientos -->
+    <section id="historial" class="tab-content">
+      <h2>Historial de Movimientos</h2>
+      <div id="alert-historial"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Tipo</th>
+            <th>Material</th>
+            <th>Cantidad (kg)</th>
+            <th>Motivo</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-historial"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
